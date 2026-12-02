@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       INFRA_MODE: docker
@@ -21,7 +21,7 @@ jobs:
       - name: Build and integration tests
         run: mise run verify
   native-linux:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       INFRA_MODE: native
@@ -29,9 +29,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: jdx/mise-action@v4
-      - name: Install PostgreSQL on CI runner only
+      - name: Install PostgreSQL 17 from official PGDG (CI runner only)
+        shell: bash
         run: |
+          set -euo pipefail
+          . /etc/os-release
           sudo apt-get update
-          sudo apt-get install -y postgresql-17
+          sudo apt-get install -y --no-install-recommends ca-certificates curl gnupg
+          key="$RUNNER_TEMP/pgdg.asc"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://www.postgresql.org/media/keys/ACCC4CF8.asc -o "$key"
+          fingerprint=$(gpg --batch --show-keys --with-colons "$key" | awk -F: '$1 == "fpr" && !seen++ {print $10}')
+          test "$fingerprint" = B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
+          sudo install -d -m 0755 /usr/share/postgresql-common/pgdg
+          sudo install -m 0644 "$key" /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+          printf 'Types: deb\nURIs: https://apt.postgresql.org/pub/repos/apt\nSuites: %s-pgdg\nComponents: main\nArchitectures: %s\nSigned-By: /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc\n' \
+            "$VERSION_CODENAME" "$(dpkg --print-architecture)" | sudo tee /etc/apt/sources.list.d/mise-kit-pgdg.sources >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-17
+          test -x "$POSTGRES_BIN/initdb"
+          test -x "$POSTGRES_BIN/pg_ctl"
+          "$POSTGRES_BIN/postgres" --version
       - name: Build and integration tests without Docker
         run: mise run verify
+
