@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      INFRA_MODE: docker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v4
+      - name: Validate compose
+        run: docker compose --env-file .env.example config --quiet
+      - name: Validate toolkit
+        run: mise exec -- python -m unittest discover -s scripts/tests -v
+      - name: Build and integration tests
+        run: mise run verify
+  native-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      INFRA_MODE: native
+      POSTGRES_BIN: /usr/lib/postgresql/17/bin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v4
+      - name: Install PostgreSQL on CI runner only
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-17
+      - name: Build and integration tests without Docker
+        run: mise run verify

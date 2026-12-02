@@ -1,0 +1,5 @@
+CREATE TABLE processed_event (
+    id UUID PRIMARY KEY,
+    message VARCHAR(200) NOT NULL,
+    processed_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

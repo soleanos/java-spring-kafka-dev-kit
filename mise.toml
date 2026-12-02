@@ -1,0 +1,91 @@
+[tools]
+java = "temurin-21"
+maven = "3.9.16"
+python = "3.13"
+
+[settings]
+lockfile = true
+
+[tasks.setup]
+description = "Préparer le poste, les répertoires, les services et le build"
+run = "python scripts/dev.py setup"
+
+[tasks.doctor]
+description = "Diagnostiquer les prérequis locaux"
+run = "python scripts/dev.py doctor"
+
+[tasks.dev]
+description = "Démarrer les services puis Spring Boot"
+run = "python scripts/dev.py dev"
+
+[tasks.infra-up]
+description = "Démarrer PostgreSQL et Kafka"
+run = "python scripts/dev.py infra-up"
+
+[tasks.infra-down]
+description = "Arrêter les services sans supprimer les données"
+run = "python scripts/dev.py infra-down"
+
+[tasks.infra-status]
+description = "Afficher les services"
+run = "python scripts/dev.py infra-status"
+
+[tasks.infra-logs]
+description = "Suivre les logs de l’infrastructure"
+run = "python scripts/dev.py infra-logs"
+
+[tasks.ui]
+description = "Démarrer Kafka UI (optionnel)"
+run = "python scripts/dev.py ui"
+
+[tasks.build]
+description = "Construire le JAR sans tests"
+run = "python scripts/dev.py build"
+
+[tasks.test]
+description = "Exécuter les tests unitaires"
+run = "python scripts/dev.py test"
+
+[tasks.verify]
+description = "Exécuter les tests unitaires et intégration"
+run = "python scripts/dev.py verify"
+
+[tasks.clean]
+description = "Supprimer les artefacts Maven"
+run = "python scripts/dev.py clean"
+
+[tasks.smoke]
+description = "Vérifier le flux HTTP → Kafka → PostgreSQL"
+run = "python scripts/dev.py smoke"
+
+[tasks.db-backup]
+description = "Exporter la base locale dans le workspace"
+run = "python scripts/dev.py db-backup"
+
+[tasks.db-shell]
+description = "Ouvrir psql local"
+run = "python scripts/dev.py db-shell"
+
+[tasks.kafka-topics]
+description = "Lister les topics Kafka"
+run = "python scripts/dev.py kafka-topics"
+
+[tasks.workspace]
+description = "Créer et afficher les répertoires communs"
+run = "python scripts/dev.py workspace"
+
+[tasks.reset]
+description = "Réinitialiser les données locales après confirmation"
+run = "python scripts/dev.py reset"
+
+[tasks.tools-import]
+description = "Importer PostgreSQL portable depuis une archive vérifiée (archive + SHA256)"
+run = "python scripts/dev.py tools-import"
+
+[tasks.tools-install]
+description = "Installer Kafka natif à partir d’une archive vérifiée"
+run = "python scripts/dev.py tools-install"
+
+[tasks.db-restore]
+description = "Restaurer un dump dans une nouvelle base (archive en argument)"
+run = "python scripts/dev.py db-restore"

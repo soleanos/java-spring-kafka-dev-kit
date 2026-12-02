@@ -1,0 +1,4 @@
+spring:
+  kafka:
+    admin:
+      fail-fast: true

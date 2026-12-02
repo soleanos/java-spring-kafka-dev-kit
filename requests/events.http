@@ -1,0 +1,14 @@
+@baseUrl = http://localhost:8080
+@id = 2c5bd0bf-a6b8-4efb-96f5-55b5711708a1
+
+### Santé
+GET {{baseUrl}}/actuator/health
+
+### Publier un événement (changer l'UUID pour chaque nouveau message)
+POST {{baseUrl}}/api/v1/events
+Content-Type: application/json
+
+{"id":"{{id}}","message":"Hello Kafka"}
+
+### Consulter après consommation (asynchrone)
+GET {{baseUrl}}/api/v1/events/{{id}}

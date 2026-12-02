@@ -1,0 +1,12 @@
+server:
+  address: 127.0.0.1
+  port: ${APP_PORT:8080}
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:app}
+    username: ${POSTGRES_USER:app}
+    password: ${POSTGRES_PASSWORD:local-dev-only}
+  kafka:
+    admin:
+      fail-fast: true
+    bootstrap-servers: localhost:${KAFKA_PORT:9092}

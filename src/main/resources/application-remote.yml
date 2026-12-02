@@ -1,0 +1,12 @@
+# Aucun topic ni migration créé automatiquement sur une infrastructure partagée.
+server:
+  address: 127.0.0.1
+  port: ${APP_PORT:8080}
+spring:
+  flyway:
+    enabled: false
+  kafka:
+    admin:
+      auto-create: false
+    properties:
+      security.protocol: ${REMOTE_KAFKA_SECURITY_PROTOCOL:SSL}
