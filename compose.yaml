@@ -1,7 +1,7 @@
 name: ${DEV_PROJECT:-java-spring-kafka-kit}
 services:
   postgres:
-    image: postgres:17.12
+    image: postgres:19.0
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-app}
       POSTGRES_USER: ${POSTGRES_USER:-app}
